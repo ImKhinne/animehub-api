@@ -1,0 +1,20 @@
+# Byte-compiled / optimized
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Env
+.env
+.env.*
+
+# Binaries / recon artifacts
+*.apk
+*.dex
+*.so
+*.log
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
