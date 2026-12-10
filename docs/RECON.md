@@ -51,7 +51,7 @@ Ada dua CPT:
 | /posts?search=naruto | 200, ero_seri resolve |
 | video mp4 (HEAD) | 200 video/mp4 |
 
-## DIBUANG (sesuai permintaan)
+## DIBUANG
 - AppLovin/AdMob/Unity ads + tracker (banyak URL applovin.* di APK)
 - Firebase RTDB `animehub-bb38d` (favorit/history/notif user), Firebase Analytics/App Measurement
 - Billing/subscription (Google Play), donate, notifikasi, login Firebase (opsional)
