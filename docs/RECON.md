@@ -33,7 +33,8 @@ Ada dua CPT:
 ## Episode + Stream
 `meta_box.ab_cdngroup[]` = `{ab_namaep:"1", ab_linkcdn:"https://r2.umum.work/.../... [720p].mp4"}`
 - Format teramati: **mp4** langsung (HTTP 200 `video/mp4`, Content-Length terisi). Contoh Naruto: 489 ep mp4.
-- Episode `posts` (legacy) juga ada: `ab_embedgroup` = iframe embed.
+- Episode `posts` (legacy) juga ada: `ab_embedgroup = [{ab_hostname, ab_embed}]` = iframe/embed player.
+- Embed helper: `extractEmbeds(metaBox)` mengekstrak `{host, embed, url}` dari `ab_embedgroup` (`<iframe src>` atau `[gdp link]`).
 
 ## Taxonomies
 `animegenre`(100+), `animestatus`(ongoing/completed), `animetype`(tv/movie), `animetop`(ya/tidak), `animeseason`, `Studio`, `jadwalrilis`
@@ -57,9 +58,20 @@ Ada dua CPT:
 - Billing/subscription (Google Play), donate, notifikasi, login Firebase (opsional)
 
 ## REST API bersih
-`api/server.py` (stdlib only, tanpa Flask). Jalankan `python3 api/server.py` → `:8787`.
-- `GET /catalog?type=ongoing|completed|popular|tv|movie`
-- `GET /search?q=<q>`
+`server.js` — **Node.js ESM, zero-dependency** (`node:http`, `node:url`, native `fetch`, tanpa `node_modules`). Jalankan `node server.js` atau `PORT=8787 node server.js` (default `:3000`). Bisa juga di-import sebagai library:
+
+```js
+import { catalog, search, detail, episodes, genres, extractStreams, extractEmbeds } from "./server.js";
+```
+
+Endpoint HTTP (respons JSON identik dengan legacy `server.py`):
+- `GET /` — route index
+- `GET /catalog?type=ongoing|completed|popular|tv|movie&page=&per_page=`
+- `GET /search?q=<q>&page=&per_page=`
 - `GET /anime/<id>` (termasuk `streams[]` mp4)
-- `GET /anime/<id>/episodes?page=&per_page=` (dari ab_cdngroup)
+- `GET /anime/<id>/episodes?page=&per_page=` (dari `ab_cdngroup`)
 - `GET /genres`
+
+Cache in-memory 300 detik, timeout upstream 30 detik, error upstream/parsing integer → `502 {"error":...}`, rute tak dikenal → `404 {"error":"not found"}`.
+
+> `server.py` (Python stdlib) hanya **legacy fallback** dan tidak lagi menjadi runtime utama.
